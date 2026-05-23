@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental Ensanche Villa de Vallecas — Clínica para tu familia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #0E7490;
+      --teal-pale: #e8f5f8;
+      --soft: #D9EEF2;
+      --light: #F7FBFC;
+      --white: #ffffff;
+      --text: #162a33;
+      --muted: #4e717e;
+      --accent: #5fbcd3;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; color: var(--text); background: var(--white); }
+
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: white; border-bottom: 1px solid #e0edf0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 64px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.5rem; }
+    .logo-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--teal); display: flex; align-items: center; justify-content: center; }
+    .logo-icon svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 2.2; }
+    .logo-text { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem; color: var(--text); }
+    .logo-text em { font-style: normal; color: var(--teal); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta { background: var(--teal); color: white; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.875rem; padding: 0.55rem 1.25rem; border-radius: 8px; text-decoration: none; }
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .burger span { display: block; width: 24px; height: 2px; background: var(--teal); }
+
+    /* HERO — Light bg, two-column, NO photo */
+    .hero {
+      min-height: 100vh; padding: 7rem 2rem 4rem;
+      background: var(--light);
+      display: flex; align-items: center;
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+    .hero-eyebrow { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+    .eyebrow-text { font-size: 0.8rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.1em; }
+    h1 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 3.2rem); color: var(--text); line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+    h1 mark { background: var(--soft); color: var(--teal); padding: 0 0.2em; border-radius: 4px; }
+    .hero-desc { font-size: 1.05rem; color: var(--muted); line-height: 1.75; margin-bottom: 2rem; max-width: 460px; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .btn-main { background: var(--teal); color: white; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem; padding: 0.9rem 2rem; border-radius: 10px; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+    .btn-main:hover { background: #0c6b85; transform: translateY(-2px); }
+    .btn-sec { color: var(--teal); font-family: 'Sora', sans-serif; font-weight: 600; font-size: 1rem; padding: 0.9rem 2rem; border-radius: 10px; text-decoration: none; border: 2px solid var(--soft); transition: border-color 0.2s; }
+    .btn-sec:hover { border-color: var(--teal); }
+    .trust-badges { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .badge { display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: var(--muted); }
+    .badge svg { width: 16px; height: 16px; stroke: var(--teal); fill: none; stroke-width: 2.5; }
+
+    /* Hero right — icon showcase */
+    .hero-right { }
+    .icon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .icon-card { background: white; border: 1px solid #e0edf0; border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; transition: box-shadow 0.2s; }
+    .icon-card:hover { box-shadow: 0 6px 20px rgba(14,116,144,0.1); }
+    .ic-wrap { width: 48px; height: 48px; border-radius: 12px; background: var(--soft); display: flex; align-items: center; justify-content: center; }
+    .ic-wrap svg { width: 24px; height: 24px; stroke: var(--teal); fill: none; stroke-width: 1.8; }
+    .icon-card h3 { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.9rem; color: var(--text); }
+    .icon-card span { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+
+    /* SERVICIOS */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Sora', sans-serif; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--text); line-height: 1.2; margin-bottom: 1rem; }
+    .section-sub { font-size: 1rem; color: var(--muted); max-width: 560px; line-height: 1.75; }
+    .t-center { text-align: center; }
+    .t-center .section-sub { margin: 0 auto; }
+
+    .servicios { background: var(--white); }
+    .srv-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem; }
+    .srv-tab { background: var(--light); border: 2px solid transparent; border-radius: 12px; padding: 1.5rem; text-align: center; transition: border-color 0.2s, background 0.2s; cursor: default; }
+    .srv-tab:hover { border-color: var(--teal); background: var(--teal-pale); }
+    .srv-tab-icon { width: 52px; height: 52px; border-radius: 12px; background: var(--soft); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.75rem; }
+    .srv-tab-icon svg { width: 26px; height: 26px; stroke: var(--teal); fill: none; stroke-width: 1.8; }
+    .srv-tab h3 { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.9rem; color: var(--text); margin-bottom: 0.3rem; }
+    .srv-tab p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    /* FAMILIAS SECTION */
+    .familias { background: var(--teal); color: white; }
+    .fam-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .fam-left h2 { font-family: 'Sora', sans-serif; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.2rem); color: white; line-height: 1.25; margin-bottom: 1rem; }
+    .fam-left p { color: rgba(255,255,255,0.8); line-height: 1.75; margin-bottom: 1.5rem; }
+    .fam-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--soft); font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+    .fam-link svg { width: 16px; height: 16px; stroke: var(--soft); fill: none; stroke-width: 2.5; }
+    .ages { display: flex; flex-direction: column; gap: 1rem; }
+    .age-row { display: flex; align-items: center; gap: 1rem; background: rgba(255,255,255,0.1); border-radius: 10px; padding: 1rem 1.25rem; }
+    .age-badge { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.8rem; background: rgba(255,255,255,0.2); padding: 0.2rem 0.6rem; border-radius: 100px; white-space: nowrap; }
+    .age-row p { font-size: 0.88rem; color: rgba(255,255,255,0.85); line-height: 1.4; }
+
+    /* PREGUNTAS */
+    .faq { background: var(--light); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 3rem; }
+    .faq-item { background: white; border-radius: 12px; padding: 1.5rem; border: 1px solid #e0edf0; }
+    .faq-item h4 { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--teal); margin-bottom: 0.5rem; }
+    .faq-item p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* CTA FINAL */
+    .cta-final { background: var(--white); text-align: center; }
+    .cta-box { background: var(--light); border: 1px solid var(--soft); border-radius: 20px; padding: 4rem 2rem; max-width: 700px; margin: 0 auto; }
+    .cta-box h2 { font-family: 'Sora', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 2.5vw, 2rem); color: var(--text); margin-bottom: 1rem; }
+    .cta-box p { font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 2rem; }
+    .cta-chips { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+    .chip { background: var(--soft); color: var(--teal); font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.8rem; padding: 0.3rem 0.85rem; border-radius: 100px; }
+
+    footer { background: var(--text); color: rgba(255,255,255,0.45); text-align: center; padding: 1.5rem; font-size: 0.8rem; }
+    footer strong { color: rgba(255,255,255,0.75); }
+
+    @media (max-width: 900px) {
+      .hero-inner, .fam-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .icon-grid { display: none; }
+      .srv-tabs { grid-template-columns: 1fr 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .burger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .srv-tabs { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+    <div class="logo-text">Dental <em>Villa de Vallecas</em></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#familias">Familias</a></li>
+    <li><a href="#cta">Contacto</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Primera cita gratis</a>
+  <div class="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">
+        <div class="dot"></div>
+        <span class="eyebrow-text">Ensanche de Vallecas · Madrid</span>
+      </div>
+      <h1>Cuidamos sonrisas<br/><mark>de toda la familia</mark></h1>
+      <p class="hero-desc">Tu clínica dental de barrio. Especialistas en odontopediatría, ortodoncia y tratamientos para adultos. Sin esperas, sin sorpresas en el precio.</p>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn-main">Pedir cita gratuita</a>
+        <a href="#servicios" class="btn-sec">Ver servicios</a>
+      </div>
+      <div class="trust-badges">
+        <div class="badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Primera visita gratis</div>
+        <div class="badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Financiación disponible</div>
+        <div class="badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Urgencias el mismo día</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="icon-grid">
+        <div class="icon-card">
+          <div class="ic-wrap"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <h3>Odontopediatría</h3>
+          <span>Especialistas en niños desde los 3 años</span>
+        </div>
+        <div class="icon-card">
+          <div class="ic-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+          <h3>Ortodoncia</h3>
+          <span>Invisible y tradicional para todas las edades</span>
+        </div>
+        <div class="icon-card">
+          <div class="ic-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div>
+          <h3>Implantes</h3>
+          <span>Tecnología digital, garantía incluida</span>
+        </div>
+        <div class="icon-card">
+          <div class="ic-wrap"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <h3>Urgencias</h3>
+          <span>Atención el mismo día sin cola</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="servicios" id="servicios">
+  <div class="container t-center">
+    <div class="section-label">Tratamientos</div>
+    <h2 class="section-title">Soluciones para cada necesidad</h2>
+    <p class="section-sub">Todo lo que tu boca necesita, con la tecnología adecuada y el equipo que se preocupa por ti.</p>
+    <div class="srv-tabs">
+      <div class="srv-tab">
+        <div class="srv-tab-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <h3>Revisión y Limpieza</h3>
+        <p>Control periódico y profilaxis profesional</p>
+      </div>
+      <div class="srv-tab">
+        <div class="srv-tab-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+        <h3>Odontopediatría</h3>
+        <p>Salud dental para niños desde los 3 años</p>
+      </div>
+      <div class="srv-tab">
+        <div class="srv-tab-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <h3>Blanqueamiento</h3>
+        <p>Hasta 8 tonos más blanco en una sesión</p>
+      </div>
+      <div class="srv-tab">
+        <div class="srv-tab-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div>
+        <h3>Implantología</h3>
+        <p>Recupera dientes con tecnología de precisión</p>
+      </div>
+      <div class="srv-tab">
+        <div class="srv-tab-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg></div>
+        <h3>Ortodoncia</h3>
+        <p>Brackets y alineadores para la sonrisa perfecta</p>
+      </div>
+      <div class="srv-tab">
+        <div class="srv-tab-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Periodoncia</h3>
+        <p>Tratamiento y prevención de enfermedades de encía</p>
+      </div>
+      <div class="srv-tab">
+        <div class="srv-tab-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <h3>Urgencias</h3>
+        <p>Te atendemos el mismo día, sin esperas</p>
+      </div>
+      <div class="srv-tab">
+        <div class="srv-tab-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Financiación</h3>
+        <p>Hasta 24 meses sin intereses en todos los tratamientos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="familias" id="familias">
+  <div class="container">
+    <div class="fam-inner">
+      <div class="fam-left">
+        <h2>Dentistas para cada etapa de la vida</h2>
+        <p>Desde el primer diente de tu bebé hasta la prótesis de los abuelos. Tenemos tratamientos específicos para cada edad y cada necesidad.</p>
+        <a href="#cta" class="fam-link">Pide cita para tu familia <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+      <div class="ages">
+        <div class="age-row">
+          <div class="age-badge">3–12 años</div>
+          <p>Revisiones periódicas, selladores, primeros tratamientos. Construimos buenos hábitos desde pequeños.</p>
+        </div>
+        <div class="age-row">
+          <div class="age-badge">13–25 años</div>
+          <p>Ortodoncia, blanqueamiento y estética dental. El momento perfecto para conseguir la sonrisa que quieres.</p>
+        </div>
+        <div class="age-row">
+          <div class="age-badge">26–60 años</div>
+          <p>Implantes, periodoncia y tratamientos de mantenimiento. Cuida tu sonrisa para que dure toda la vida.</p>
+        </div>
+        <div class="age-row">
+          <div class="age-badge">60+ años</div>
+          <p>Prótesis, implantes implantosoportados y revisiones de salud oral. Con toda la tranquilidad que mereces.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="container">
+    <div class="section-label">Dudas frecuentes</div>
+    <h2 class="section-title">Lo que nos preguntan</h2>
+    <div class="faq-grid">
+      <div class="faq-item"><h4>¿La primera visita es realmente gratis?</h4><p>Sí, completamente. Exploración, revisión y orientación de presupuesto sin ningún coste ni compromiso.</p></div>
+      <div class="faq-item"><h4>¿Cuánto tarda en ponerse un implante?</h4><p>Depende del caso. En general entre 3 y 6 meses hasta la corona definitiva. En algunos casos disponemos de implantes inmediatos.</p></div>
+      <div class="faq-item"><h4>¿Hacéis ortodoncia para adultos?</h4><p>Por supuesto. La ortodoncia no tiene límite de edad. La invisible es especialmente cómoda para adultos activos.</p></div>
+      <div class="faq-item"><h4>¿Tenéis financiación?</h4><p>Sí, hasta 24 meses sin intereses en todos los tratamientos mayores. Pregúntanos en la primera visita.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final" id="cta">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Empieza con tu visita gratuita</h2>
+      <p>Sin compromiso, sin esperas. Te explicamos todo lo que tu boca necesita y diseñamos un plan a tu medida.</p>
+      <div class="cta-chips">
+        <span class="chip">Villa de Vallecas, Madrid</span>
+        <span class="chip">Lun–Vie 9:00–20:00</span>
+        <span class="chip">Sáb 9:00–14:00</span>
+      </div>
+      <a href="mailto:info@dentalvillavallecas.es" class="btn-main" style="font-size:1rem; padding: 0.9rem 2.5rem;">Solicitar cita gratuita</a>
+      <p style="margin-top:0.75rem; font-size:0.82rem; color:var(--muted);">Llámanos: consulta en clínica · Te respondemos antes de 24 horas</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Dental Ensanche Villa de Vallecas</strong> · Madrid © 2026 · Demo por <strong>Kunilingus Digital</strong></p>
+</footer>
+
+</body>
+</html>
